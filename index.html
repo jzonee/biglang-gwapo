@@ -123,6 +123,24 @@ footer svg{display:block;margin:0 auto;width:min(100%,260px);height:auto;fill:va
 #games img{max-width:100%;max-height:100%;transition:opacity .25s,scale .25s}
 @media (hover:hover){#games ul:hover img{opacity:.2}#games li:hover img{opacity:1;scale:1.15}}
 @media (max-width:640px){#games ul{gap:40px 28px}#games li{width:42%;height:72px}}
+/* friends: a big black and white roster; a row flips to black when you point at it */
+#grid{display:block;max-width:1040px;border-bottom:2px solid var(--fg);margin-bottom:140px;padding:0}
+#grid .wrap{border-top:2px solid var(--fg)}
+#grid .card{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;position:relative;border:0;box-shadow:none;padding:26px 110px 26px 20px;transform:scale(var(--beat,1));transition:background .2s,color .2s}
+#grid .wrap:hover .card,#grid .wrap:focus-visible .card{--bg:#0a0a0a;--fg:#fff;--soft:#262626;--muted:#aaa;color:var(--fg)}
+#grid .top{flex:1 1 420px;gap:24px;min-width:0}
+#grid .top>div:last-child{min-width:0}
+#grid h2{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.05em;line-height:1.05;overflow-wrap:anywhere}
+#grid .act{flex:0 1 270px;margin:0;padding:0;border:0}
+#grid .label{text-transform:none;letter-spacing:0;font-size:12px;color:var(--muted)}
+#grid .card::after{content:"";position:absolute;right:30px;top:50%;width:40px;height:40px;translate:0 -50%;background:var(--fg);-webkit-mask:var(--shape) center/contain no-repeat;mask:var(--shape) center/contain no-repeat;transition:rotate .4s}
+#grid .wrap:hover .card::after{rotate:180deg}
+#grid .wrap:nth-child(4n+1){--shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Cpath d='M12 3L22 20H2Z'/%3E%3C/svg%3E")}
+#grid .wrap:nth-child(4n+2){--shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E")}
+#grid .wrap:nth-child(4n+3){--shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Cpath d='M4 4L20 20M20 4L4 20'/%3E%3C/svg%3E")}
+#grid .wrap:nth-child(4n+4){--shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Cpath d='M4 4H20V20H4Z'/%3E%3C/svg%3E")}
+#grid [data-cta]::after{left:auto;right:18px;bottom:8px;transform:none;padding:3px 10px;font-size:12px;background:#0a0a0a;color:#fff;border-color:#fff}
+@media (max-width:640px){#grid .card{padding:22px 16px 34px}#grid .card::after{top:16px;right:16px;width:22px;height:22px;translate:none}#grid .top{flex-basis:100%;gap:16px;padding-right:26px}}
 </style>
 </head>
 <body class="locked">

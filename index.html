@@ -14,7 +14,8 @@ body{background:var(--bg);color:var(--fg);font:15px/1.45 "Helvetica Neue",Helvet
 body.locked{overflow:hidden;height:100vh}
 svg{display:block;width:100%;overflow:visible;fill:var(--fg)}
 #gate{position:fixed;inset:0;z-index:20;background:var(--bg);border:0;width:100%;display:grid;place-content:center;justify-items:center;gap:28px;cursor:pointer;font:inherit;color:inherit;transition:opacity .5s,transform .7s}
-#gate.gone{opacity:0;transform:scale(1.4);pointer-events:none;visibility:hidden;transition:opacity .5s,transform .7s,visibility 0s .7s}
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+#gate.gone{pointer-events:none;visibility:hidden;-webkit-mask:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent var(--r),#000 calc(var(--r) + 2px));mask:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent var(--r),#000 calc(var(--r) + 2px));--r:150vmax;transition:--r 1s cubic-bezier(.6,0,.8,1),visibility 0s 1s}
 .hero{height:240vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
 #logo{position:fixed;left:50%;top:50%;width:min(88vw,900px);z-index:5;transform:translate(-50%,-50%);will-change:transform;cursor:pointer;opacity:0}
@@ -87,13 +88,20 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 /* black enter screen */
 #gate{background:#0a0a0a;color:#fff;gap:34px}
 #gate,#gate *{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAATCAYAAACk9eypAAAAjUlEQVR4nJWT2w0FIQhEB7MdDf1XQE9zP1b34ap4SYiKHgYSNEkCYNi0Ulf9Bbj7NtQUYGZbUHkedqDSBzLoA2TQEFhBU2AGLYERlAI9dKwekrz27o6I0BKIiI/YqySSkPTKjHMwmwOSRFIkVe2K1esWg6S76Sqfj7luQ+dDlSPL2vUDOz/cvIBH4wCAH42NZxmYtSkpAAAAAElFTkSuQmCC) 0 0,auto!important}
-.brand{width:min(74vw,460px)}
-.brand svg{display:block;width:100%;height:auto;fill:#fff;animation:reveal 1s cubic-bezier(.7,0,.2,1) both}
-.line{width:min(74vw,460px);height:2px;background:#fff;animation:draw 1s .5s cubic-bezier(.7,0,.2,1) both}
-.enter{font-size:12px;font-weight:400;letter-spacing:.45em;text-transform:uppercase;padding-left:.45em;animation:breathe 2.4s 1.4s ease-in-out infinite}
+.shapes{display:flex;gap:28px}
+.shapes i{width:22px;height:22px;background:#fff;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat;opacity:.25;animation:turn 2s infinite}
+.shapes i:nth-child(1){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M12 3L22 20H2Z'/%3E%3C/svg%3E")}
+.shapes i:nth-child(2){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E");animation-delay:.5s!important}
+.shapes i:nth-child(3){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='3'%3E%3Cpath d='M4 4L20 20M20 4L4 20'/%3E%3C/svg%3E");animation-delay:1s!important}
+.shapes i:nth-child(4){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M4 4H20V20H4Z'/%3E%3C/svg%3E");animation-delay:1.5s!important}
+@keyframes flow{to{background-position:-200% 0}}
+@keyframes turn{0%,24%{opacity:1;translate:0 -6px}25%,100%{opacity:.25;translate:0 0}}
+.enter{font-size:22px;font-weight:700;background:linear-gradient(90deg,#fff,#444,#fff) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 2.5s linear infinite}
+#gate:focus-visible{outline:2px dashed #fff;outline-offset:-14px}
+@media (prefers-reduced-motion:reduce){.shapes i{animation:none;opacity:1}}
 @keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes draw{from{scale:0 1}}
-@keyframes breathe{50%{opacity:.3}}
+
 /* sharp corners in the barkada, motto and popup */
 #grid *,#grid *::before,#grid *::after,#motto *,dialog,dialog *,[data-cta]::after{border-radius:0!important}
 /* motto: moving lines */
@@ -118,7 +126,7 @@ footer svg{display:block;margin:0 auto;width:min(100%,260px);height:auto;fill:va
 </style>
 </head>
 <body class="locked">
-<button id="gate"><span class="brand"></span><span class="line"></span><span class="enter">tap to enter</span></button>
+<button id="gate"><span class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="enter">tap to enter</span></button>
 <div class="bar" id="bar"></div>
 <div id="logo"><svg viewBox="26 0 5936 905" role="img" aria-label="biglang gwapo"><g transform="translate(0 672) scale(1 -1)"><path class="l" style="--i:0" d="M259 93C197 93 149 151 149 234C149 341 186 394 258 394C334 394 370 343 370 242C370 154 324 93 259 93ZM151 0 152 60C183 10 229 -13 289 -13C413 -13 502 85 502 251C502 400 427 505 300 505C239 505 191 480 154 428V672H26V0Z" transform="translate(0 0)"/><path class="l" style="--i:1" d="M159 0V492H29V0ZM159 551V672H29V551Z" transform="translate(524 0)"/><path class="l" style="--i:2" d="M262 98C198 98 151 154 151 242C151 343 189 392 262 392C336 392 373 341 373 234C373 151 325 98 262 98ZM369 -15C369 -80 314 -121 245 -121C180 -121 137 -86 137 -27H16C16 -154 117 -233 254 -233C391 -233 499 -153 499 -5V492H369V431C338 481 293 505 231 505C112 505 16 402 16 249C16 120 72 -4 234 -4C298 -4 351 22 369 66Z" transform="translate(716 0)"/><path class="l" style="--i:3" d="M156 0V672H26V0Z" transform="translate(1246 0)"/><path class="l" style="--i:4" d="M324 187C323 129 273 80 206 80C165 80 143 98 143 135C143 177 167 198 241 212C289 221 312 228 325 241ZM455 0V311C455 435 401 505 245 505C87 505 31 434 29 332H150C156 376 180 405 239 405C290 405 322 386 322 354C322 320 304 307 239 298C108 280 13 264 13 122C13 42 65 -13 177 -13C243 -13 295 10 326 44C327 29 330 12 334 0Z" transform="translate(1431 0)"/><path class="l" style="--i:5" d="M472 0V341C472 448 403 505 309 505C230 505 180 475 150 420V492H26V0H156V282C156 357 189 395 257 395C319 395 341 374 341 298V0Z" transform="translate(1917 0)"/><path class="l" style="--i:6" d="M262 98C198 98 151 154 151 242C151 343 189 392 262 392C336 392 373 341 373 234C373 151 325 98 262 98ZM369 -15C369 -80 314 -121 245 -121C180 -121 137 -86 137 -27H16C16 -154 117 -233 254 -233C391 -233 499 -153 499 -5V492H369V431C338 481 293 505 231 505C112 505 16 402 16 249C16 120 72 -4 234 -4C298 -4 351 22 369 66Z" transform="translate(2420 0)"/><path class="l" style="--i:7" d="M262 98C198 98 151 154 151 242C151 343 189 392 262 392C336 392 373 341 373 234C373 151 325 98 262 98ZM369 -15C369 -80 314 -121 245 -121C180 -121 137 -86 137 -27H16C16 -154 117 -233 254 -233C391 -233 499 -153 499 -5V492H369V431C338 481 293 505 231 505C112 505 16 402 16 249C16 120 72 -4 234 -4C298 -4 351 22 369 66Z" transform="translate(3191 0)"/><path class="l" style="--i:8" d="M565 0 706 492H572L497 176L420 492H288L220 176L140 492H3L143 0H276L354 286L432 0Z" transform="translate(3721 0)"/><path class="l" style="--i:9" d="M324 187C323 129 273 80 206 80C165 80 143 98 143 135C143 177 167 198 241 212C289 221 312 228 325 241ZM455 0V311C455 435 401 505 245 505C87 505 31 434 29 332H150C156 376 180 405 239 405C290 405 322 386 322 354C322 320 304 307 239 298C108 280 13 264 13 122C13 42 65 -13 177 -13C243 -13 295 10 326 44C327 29 330 12 334 0Z" transform="translate(4435 0)"/><path class="l" style="--i:10" d="M258 98C186 98 149 151 149 258C149 341 197 399 259 399C324 399 370 338 370 250C370 149 334 98 258 98ZM154 -233V64C191 12 239 -13 300 -13C427 -13 502 92 502 241C502 407 413 505 289 505C229 505 183 482 152 432L151 492H26V-233Z" transform="translate(4921 0)"/><path class="l" style="--i:11" d="M268 96C189 96 149 146 149 246C149 346 189 395 268 395C347 395 387 346 387 246C387 146 347 96 268 96ZM268 -13C421 -13 518 90 518 246C518 403 422 505 268 505C112 505 15 402 15 246C15 93 109 -13 268 -13Z" transform="translate(5444 0)"/></g></svg></div>
 
@@ -155,11 +163,16 @@ const MEMBERS = [
   { id: "977239985608605706", name: "jzone",    bio: "most gwapo",
     location: "Shinagawa-Ku, Japan", timezone: "Asia/Tokyo", gmt: "GMT+9",
     tiktok: "jisunlife", whatsapp: "+81 70-3610-3962" },
-  { id: "847710887111426068", name: "", bio: "", tiktok: "unsa_manioy" },
-  { id: "825734069429469234", name: "", bio: "", tiktok: "_cashwiped" },
-  { id: "1255935756472549577", name: "", bio: "", tiktok: "lowizzz.17" },
-  { id: "206829828471652352", name: "", bio: "", tiktok: "dashingtengen" },
-  { id: "1550489839013593102", name: "", bio: "", tiktok: "pusongsawisapagibig_" },
+  { id: "847710887111426068", name: "", bio: "", tiktok: "unsa_manioy",
+    location: "Iloilo, Philippines", timezone: "Asia/Manila", gmt: "GMT+8" },
+  { id: "825734069429469234", name: "", bio: "", tiktok: "_cashwiped",
+    location: "Hanoi, Vietnam", timezone: "Asia/Ho_Chi_Minh", gmt: "GMT+7" },
+  { id: "1255935756472549577", name: "", bio: "", tiktok: "lowizzz.17",
+    location: "Quezon City, Philippines", timezone: "Asia/Manila", gmt: "GMT+8" },
+  { id: "206829828471652352", name: "", bio: "", tiktok: "dashingtengen",
+    location: "Jakarta, Indonesia", timezone: "Asia/Jakarta", gmt: "GMT+7" },
+  { id: "1550489839013593102", name: "", bio: "", tiktok: "pusongsawisapagibig_",
+    location: "Cebu, Philippines", timezone: "Asia/Manila", gmt: "GMT+8" },
 ];
 // ==========================
 
@@ -388,7 +401,12 @@ song.onplay = () => $("mute").classList.add("playing");
 song.onpause = () => $("mute").classList.remove("playing");
 $("mute").onclick = () => song.paused ? play() : song.pause();
 
-$("gate").onclick = () => {
+$("gate").onclick = e => {
+  // the screen opens from where you tapped (keyboard: from the middle)
+  if (e.detail) {
+    $("gate").style.setProperty("--x", e.clientX + "px");
+    $("gate").style.setProperty("--y", e.clientY + "px");
+  }
   song.addEventListener("playing", rumble, { once: true });
   play();
   scrollTo(0, 0);
@@ -396,11 +414,6 @@ $("gate").onclick = () => {
   document.body.classList.remove("locked");
   document.body.classList.add("in");
 };
-
-// logo on the enter screen (a copy of the header one)
-const brand = document.querySelector("#logo svg").cloneNode(true);
-brand.querySelectorAll("path").forEach(n => { n.removeAttribute("class"); n.removeAttribute("style"); });
-document.querySelector("#gate .brand").append(brand);
 
 // clickable profiles
 const ICONS = {
